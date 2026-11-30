@@ -1,0 +1,47 @@
+SMART SCAN & PRINT 1.1 - ANDROID APK (camera scanner, multi-page, rename, share) (build on GitHub, free)
+
+1. Go to github.com, create a free account, then New repository (name: smartscan, Private). 
+2. Unzip this folder. On the repo page click "uploading an existing file".
+   Drag in ALL items: the folders .github, android, engine (and this file).
+   IMPORTANT: .github is a hidden-looking folder; make sure it uploads. If the browser skips it, use
+   Add file > Create new file, name it  .github/workflows/build.yml  and paste the contents of that file.
+3. Click Commit changes.
+4. Open the Actions tab > "Build Android APK" > Run workflow (or it starts by itself after the commit).
+5. Wait about 15-25 minutes. Green tick = success. Click the run, scroll to Artifacts, download "SmartScanPrint-apk",
+   unzip it -> SmartScanPrint.apk.
+6. Copy the APK to your phone, open it, allow "Install unknown apps" when asked.
+
+If the run turns red: open it, click the red step, copy the last 40 lines and send them to me. The Android code has never
+been compiled, so one or two fix rounds are normal.
+
+NEW IN 1.1: in-app camera with many pages per document, torch light, import several pictures, rename PDF,
+reorder pages, rotate/remove, share PDF or share as pictures, save to phone, search/rename in Recent documents.
+NOT included (be aware): live edge outline while the camera is open, manual corner dragging, OCR/text search, cloud sync.
+Auto crop, perspective, deskew, shadow removal and B&W happen automatically after you press Done.
+If you already have the repository from before: upload these files over the old ones (replace), then run the workflow again.
+
+
+VERSION 1.2 (design + quality)
+- New design: teal theme (light/dark), bottom bar with a raised Scan button, Home with action tiles and recent thumbnails,
+  Documents grid with search/rename/share/print/delete menu, editor with filter strip (Auto, Original, Magic Color,
+  Grayscale, B&W, Toner saver) and icon tools, camera screen with flash, gallery and page counter.
+- Scan quality: noisy black edges removed, tighter crop, much faster processing (no slow denoise).
+- To update: on GitHub choose Add file > Upload files, drag the folders "android" and "engine" from this zip, Commit.
+  The .github workflow you already added stays as it is.
+
+--- Version 1.3.0 (Saeed Ullah) ---
+Camera: live page outline, auto capture, tap-to-focus, zoom, exposure, timer, blur/low-light warnings, retake/discard.
+Crop editor: drag corners, magnifier, rotate, presets, undo, preview. Originals never changed.
+Documents: folders, favourites, grid/list, sort, bulk move/share/delete, Recently deleted (30 days), search by name and OCR text.
+Tools tab: merge, split, extract, delete pages, rotate pages, compress, page numbers, watermark, images<->PDF, file info.
+Text recognition (offline, English/Arabic/Urdu): Review > Text, or Documents menu > Extract text.
+Review: Adjust (brightness/contrast), Crop, Retake. In-app PDF viewer. Edit / retake an old PDF.
+NOT included: PDF password protection, drag-and-drop page reordering (use Earlier / Later), multi-select of pages,
+OCR for handwriting (Tesseract reads printed text only).
+IMPORTANT: upload the hidden .github folder too - the workflow now downloads the OCR language files.
+
+--- 2.0 phase 2: multi-select and bulk sharing ---
+Long-press a document to start selecting; tap to add/remove; Select all / Deselect all / Clear / Cancel.
+Bulk: share PDFs or pictures (ACTION_SEND_MULTIPLE + ClipData), move, copy, favourite/unfavourite, merge, compress,
+print (several are merged first), export to a chosen folder, delete (to the bin, with confirmation).
+Not done from the 2.0 spec: phases 3-7 (see chat).
